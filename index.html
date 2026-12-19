@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpenCart Customer Practice</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #eeeeee; }
+        button { padding: 7px 12px; margin: 3px; cursor: pointer; }
+        .active { background: #ddd; }
+    </style>
+</head>
+<body>
+
+<h2>Customers</h2>
+
+<table id="customerTable">
+    <thead>
+        <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Date Added</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<br>
+<div id="pagination"></div>
+
+<script>
+const customers = [
+[1,"John Smith","john@gmail.com","Enabled","2026-01-10"],
+[2,"Amit Sharma","amit@gmail.com","Enabled","2026-01-11"],
+[3,"Priya Patel","priya@gmail.com","Disabled","2026-01-12"],
+[4,"Rahul Verma","rahul@gmail.com","Enabled","2026-01-13"],
+[5,"Neha Jain","neha@gmail.com","Enabled","2026-01-14"],
+[6,"Ankit Gupta","ankit@gmail.com","Disabled","2026-01-15"],
+[7,"Sneha Joshi","sneha@gmail.com","Enabled","2026-01-16"],
+[8,"Vikas Yadav","vikas@gmail.com","Enabled","2026-01-17"],
+[9,"Pooja Singh","pooja@gmail.com","Disabled","2026-01-18"],
+[10,"Rohit Mehta","rohit@gmail.com","Enabled","2026-01-19"],
+[11,"Karan Shah","karan@gmail.com","Enabled","2026-01-20"],
+[12,"Meena Rao","meena@gmail.com","Disabled","2026-01-21"]
+];
+
+let currentPage = 1;
+const rowsPerPage = 5;
+
+function displayTable() {
+    const start = (currentPage - 1) * rowsPerPage;
+    const pageData = customers.slice(start, start + rowsPerPage);
+
+    document.getElementById("tableBody").innerHTML =
+        pageData.map(c => `<tr>${c.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
+
+    const totalPages = Math.ceil(customers.length / rowsPerPage);
+    let buttons = "";
+
+    for (let i = 1; i <= totalPages; i++) {
+        buttons += `<button class="${i === currentPage ? 'active' : ''}"
+        onclick="goToPage(${i})">${i}</button>`;
+    }
+
+    document.getElementById("pagination").innerHTML = buttons;
+}
+
+function goToPage(page) {
+    currentPage = page;
+    displayTable();
+}
+
+displayTable();
+</script>
+
+</body>
+</html>
