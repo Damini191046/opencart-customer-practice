@@ -1,81 +1,86 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>OpenCart Customer Practice</title>
-    <style>
-        body { font-family: Arial; margin: 30px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
-        th { background: #eeeeee; }
-        button { padding: 7px 12px; margin: 3px; cursor: pointer; }
-        .active { background: #ddd; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenCart Admin - Customers</title>
+<style>
+:root{--blue:#229ac8;--nav:#242d37;--line:#e5e8eb;--text:#333;--muted:#777;--bg:#f5f7f9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Arial,Helvetica,sans-serif;color:var(--text)}
+.topbar{height:55px;background:var(--nav);color:#fff;display:flex;align-items:center;padding:0 24px;font-size:19px;font-weight:bold}
+.topbar span{font-size:12px;font-weight:normal;color:#c9d1d9;margin-left:12px}
+.layout{display:flex;min-height:calc(100vh - 55px)}.sidebar{width:205px;background:#293442;color:#c7d0d9;padding:20px 0;flex-shrink:0}.side-title{padding:10px 22px;color:#fff;font-weight:bold}.side-item{padding:12px 22px;border-left:3px solid transparent}.side-item.active{background:#1e2731;border-left-color:var(--blue);color:#fff}
+main{padding:26px;width:100%;max-width:1500px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.heading h1{font-size:24px;font-weight:400;margin:0}.crumb{color:var(--muted);font-size:12px;margin-top:7px}
+.btn{border:1px solid #cbd1d6;background:#fff;color:#333;border-radius:4px;padding:9px 13px;cursor:pointer;font-size:13px}.btn:hover{filter:brightness(.96)}.btn-primary{background:var(--blue);border-color:#1685b0;color:#fff}.btn-danger{background:#e3503e;border-color:#d43d2b;color:#fff}.btn-small{padding:6px 9px;font-size:12px}.panel{background:#fff;border:1px solid #dfe3e7;border-radius:4px;margin-bottom:18px}.panel-head{padding:13px 16px;background:#fafafa;border-bottom:1px solid var(--line);font-weight:bold}.panel-body{padding:16px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.search{width:270px;max-width:100%;padding:9px 11px;border:1px solid #cbd1d6;border-radius:4px;font-size:13px}.muted{color:var(--muted)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{border:1px solid var(--line);padding:11px 10px;text-align:left}th{background:#f4f6f8;font-weight:bold;white-space:nowrap}th button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0}tbody tr:nth-child(even){background:#fbfcfd}tbody tr:hover{background:#f1f8fb}.status{display:inline-block;padding:4px 8px;border-radius:12px;font-size:11px}.enabled{background:#e5f5e9;color:#258344}.disabled{background:#fbe9e7;color:#b13b31}.actions{white-space:nowrap}.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:15px}.pages{display:flex;gap:4px}.page-btn{min-width:32px;padding:7px;border:1px solid #d6dce1;background:#fff;border-radius:3px;cursor:pointer}.page-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}.page-btn:disabled{opacity:.4;cursor:not-allowed}select,input{font:inherit}.page-size{padding:7px;border:1px solid #cbd1d6;border-radius:4px;background:#fff}
+.modal-backdrop{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-backdrop.show{display:flex}.modal{background:#fff;width:460px;max-width:100%;border-radius:5px;box-shadow:0 12px 40px #0004}.modal-head{padding:15px 18px;border-bottom:1px solid var(--line);font-size:17px;font-weight:bold;display:flex;justify-content:space-between}.modal-body{padding:18px}.field{margin-bottom:14px}.field label{display:block;margin-bottom:6px;font-weight:bold}.field input,.field select{width:100%;padding:9px;border:1px solid #cbd1d6;border-radius:4px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--line)}.close-x{border:0;background:none;font-size:22px;cursor:pointer;color:#777}.toast{position:fixed;right:20px;bottom:20px;background:#263746;color:white;padding:12px 18px;border-radius:4px;display:none;z-index:10}.toast.show{display:block}.empty{text-align:center;color:var(--muted);padding:28px}
+@media(max-width:700px){.sidebar{display:none}main{padding:15px}.heading{align-items:flex-start;flex-direction:column}.search{width:100%}}
+</style>
 </head>
 <body>
-
-<h2>Customers</h2>
-
-<table id="customerTable">
-    <thead>
-        <tr>
-            <th>Customer ID</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Status</th>
-            <th>Date Added</th>
-        </tr>
-    </thead>
-    <tbody id="tableBody"></tbody>
-</table>
-
-<br>
-<div id="pagination"></div>
-
+<header class="topbar">OpenCart <span>Administration</span></header>
+<div class="layout">
+<aside class="sidebar"><div class="side-title">NAVIGATION</div><div class="side-item">Dashboard</div><div class="side-item">Catalog</div><div class="side-item active">Customers</div><div class="side-item">Marketing</div><div class="side-item">Reports</div></aside>
+<main>
+<div class="heading"><div><h1>Customers</h1><div class="crumb">Home &nbsp;›&nbsp; Customers &nbsp;›&nbsp; Customers</div></div><button class="btn btn-primary" id="addCustomerBtn" data-testid="add-customer">＋ Add New</button></div>
+<section class="panel"><div class="panel-head">Customer List</div><div class="panel-body">
+<div class="toolbar"><input id="searchInput" class="search" type="search" placeholder="Search name, email or customer ID..." aria-label="Search customers"><span class="muted" id="recordSummary" data-testid="record-summary"></span></div>
+<div class="table-wrap" style="margin-top:15px"><table id="customerTable">
+<thead><tr><th><button data-sort="id">Customer ID ↕</button></th><th><button data-sort="name">Customer Name ↕</button></th><th><button data-sort="email">Email ↕</button></th><th><button data-sort="status">Status ↕</button></th><th><button data-sort="date">Date Added ↕</button></th><th>Action</th></tr></thead>
+<tbody id="customerTableBody"></tbody></table></div>
+<div class="pagination"><div><label for="pageSize">Show </label><select id="pageSize" class="page-size"><option value="5">5</option><option value="10">10</option><option value="20">20</option></select> <span class="muted">entries</span></div><div class="muted" id="pageInfo"></div><div class="pages" id="pagination"></div></div>
+</div></section>
+<div class="muted" style="font-size:12px">Practice site for Selenium Java: add, edit, delete, search, sort and pagination. Changes are saved in this browser.</div>
+</main></div>
+<div class="modal-backdrop" id="customerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal"><div class="modal-head"><span id="modalTitle">Add Customer</span><button class="close-x" id="closeModal" aria-label="Close">×</button></div>
+<form id="customerForm"><div class="modal-body"><input type="hidden" id="customerId">
+<div class="field"><label for="customerName">Customer Name *</label><input id="customerName" required maxlength="60" placeholder="Enter customer name"></div>
+<div class="field"><label for="customerEmail">Email *</label><input id="customerEmail" type="email" required maxlength="100" placeholder="name@example.com"></div>
+<div class="field"><label for="customerStatus">Status</label><select id="customerStatus"><option value="Enabled">Enabled</option><option value="Disabled">Disabled</option></select></div>
+<div class="field"><label for="customerDate">Date Added</label><input id="customerDate" type="date" required></div>
+</div><div class="modal-foot"><button type="button" class="btn" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveCustomerBtn">Save Customer</button></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const customers = [
-[1,"John Smith","john@gmail.com","Enabled","2026-01-10"],
-[2,"Amit Sharma","amit@gmail.com","Enabled","2026-01-11"],
-[3,"Priya Patel","priya@gmail.com","Disabled","2026-01-12"],
-[4,"Rahul Verma","rahul@gmail.com","Enabled","2026-01-13"],
-[5,"Neha Jain","neha@gmail.com","Enabled","2026-01-14"],
-[6,"Ankit Gupta","ankit@gmail.com","Disabled","2026-01-15"],
-[7,"Sneha Joshi","sneha@gmail.com","Enabled","2026-01-16"],
-[8,"Vikas Yadav","vikas@gmail.com","Enabled","2026-01-17"],
-[9,"Pooja Singh","pooja@gmail.com","Disabled","2026-01-18"],
-[10,"Rohit Mehta","rohit@gmail.com","Enabled","2026-01-19"],
-[11,"Karan Shah","karan@gmail.com","Enabled","2026-01-20"],
-[12,"Meena Rao","meena@gmail.com","Disabled","2026-01-21"]
+const STORAGE_KEY='opencartCustomerPractice_v1';
+const seedCustomers=[
+{id:1001,name:'Aarav Sharma',email:'aarav.sharma@example.com',status:'Enabled',date:'2026-01-08'},
+{id:1002,name:'Priya Patel',email:'priya.patel@example.com',status:'Enabled',date:'2026-01-12'},
+{id:1003,name:'Rahul Verma',email:'rahul.verma@example.com',status:'Disabled',date:'2026-01-15'},
+{id:1004,name:'Neha Jain',email:'neha.jain@example.com',status:'Enabled',date:'2026-01-19'},
+{id:1005,name:'Vikas Gupta',email:'vikas.gupta@example.com',status:'Enabled',date:'2026-01-22'},
+{id:1006,name:'Sneha Joshi',email:'sneha.joshi@example.com',status:'Disabled',date:'2026-02-02'},
+{id:1007,name:'Rohan Mehta',email:'rohan.mehta@example.com',status:'Enabled',date:'2026-02-06'},
+{id:1008,name:'Ananya Singh',email:'ananya.singh@example.com',status:'Enabled',date:'2026-02-11'},
+{id:1009,name:'Karan Shah',email:'karan.shah@example.com',status:'Disabled',date:'2026-02-14'},
+{id:1010,name:'Pooja Rao',email:'pooja.rao@example.com',status:'Enabled',date:'2026-02-20'},
+{id:1011,name:'Amit Yadav',email:'amit.yadav@example.com',status:'Enabled',date:'2026-03-01'},
+{id:1012,name:'Isha Kapoor',email:'isha.kapoor@example.com',status:'Disabled',date:'2026-03-05'},
+{id:1013,name:'Manish Tiwari',email:'manish.tiwari@example.com',status:'Enabled',date:'2026-03-09'},
+{id:1014,name:'Kavya Nair',email:'kavya.nair@example.com',status:'Enabled',date:'2026-03-14'},
+{id:1015,name:'Dev Malhotra',email:'dev.malhotra@example.com',status:'Disabled',date:'2026-03-18'},
+{id:1016,name:'Meera Iyer',email:'meera.iyer@example.com',status:'Enabled',date:'2026-03-21'},
+{id:1017,name:'Sahil Khan',email:'sahil.khan@example.com',status:'Enabled',date:'2026-03-25'},
+{id:1018,name:'Tanya Bose',email:'tanya.bose@example.com',status:'Disabled',date:'2026-03-29'}
 ];
-
-let currentPage = 1;
-const rowsPerPage = 5;
-
-function displayTable() {
-    const start = (currentPage - 1) * rowsPerPage;
-    const pageData = customers.slice(start, start + rowsPerPage);
-
-    document.getElementById("tableBody").innerHTML =
-        pageData.map(c => `<tr>${c.map(v => `<td>${v}</td>`).join("")}</tr>`).join("");
-
-    const totalPages = Math.ceil(customers.length / rowsPerPage);
-    let buttons = "";
-
-    for (let i = 1; i <= totalPages; i++) {
-        buttons += `<button class="${i === currentPage ? 'active' : ''}"
-        onclick="goToPage(${i})">${i}</button>`;
-    }
-
-    document.getElementById("pagination").innerHTML = buttons;
-}
-
-function goToPage(page) {
-    currentPage = page;
-    displayTable();
-}
-
-displayTable();
+let customers=loadCustomers(),currentPage=1,sortKey='id',sortDirection='asc';
+const $=id=>document.getElementById(id);
+function loadCustomers(){try{const saved=localStorage.getItem(STORAGE_KEY);return saved?JSON.parse(saved):seedCustomers.map(x=>({...x}));}catch(e){return seedCustomers.map(x=>({...x}));}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(customers));}
+function filteredCustomers(){const q=$('searchInput').value.trim().toLowerCase();let rows=customers.filter(c=>[c.id,c.name,c.email,c.status,c.date].some(v=>String(v).toLowerCase().includes(q)));rows.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];if(sortKey==='id')return (Number(x)-Number(y))*(sortDirection==='asc'?1:-1);return String(x).localeCompare(String(y))*(sortDirection==='asc'?1:-1)});return rows;}
+function render(){const rows=filteredCustomers(),size=Number($('pageSize').value),totalPages=Math.max(1,Math.ceil(rows.length/size));if(currentPage>totalPages)currentPage=totalPages;const start=(currentPage-1)*size,visible=rows.slice(start,start+size);$('customerTableBody').innerHTML=visible.length?visible.map(c=>'<tr data-customer-id="'+c.id+'"><td class="customer-id">'+c.id+'</td><td class="customer-name">'+escapeHtml(c.name)+'</td><td class="customer-email">'+escapeHtml(c.email)+'</td><td><span class="status '+c.status.toLowerCase()+'">'+c.status+'</span></td><td>'+c.date+'</td><td class="actions"><button class="btn btn-small edit-btn" data-id="'+c.id+'" aria-label="Edit '+escapeHtml(c.name)+'">Edit</button> <button class="btn btn-small btn-danger delete-btn" data-id="'+c.id+'" aria-label="Delete '+escapeHtml(c.name)+'">Delete</button></td></tr>').join(''):'<tr><td colspan="6" class="empty">No matching customers found</td></tr>';
+$('recordSummary').textContent=rows.length+' customer(s)';$('pageInfo').textContent=rows.length?'Showing '+(start+1)+' to '+Math.min(start+size,rows.length)+' of '+rows.length+' entries':'Showing 0 entries';let html='<button class="page-btn" data-page="prev" '+(currentPage===1?'disabled':'')+'>‹</button>';for(let p=1;p<=totalPages;p++)html+='<button class="page-btn '+(p===currentPage?'active':'')+'" data-page="'+p+'">'+p+'</button>';html+='<button class="page-btn" data-page="next" '+(currentPage===totalPages?'disabled':'')+'>›</button>';$('pagination').innerHTML=html;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function openModal(c){$('customerForm').reset();$('customerId').value=c?c.id:'';$('modalTitle').textContent=c?'Edit Customer':'Add Customer';$('saveCustomerBtn').textContent=c?'Update Customer':'Save Customer';$('customerName').value=c?c.name:'';$('customerEmail').value=c?c.email:'';$('customerStatus').value=c?c.status:'Enabled';$('customerDate').value=c?c.date:new Date().toISOString().slice(0,10);$('customerModal').classList.add('show');$('customerName').focus();}
+function closeModal(){$('customerModal').classList.remove('show');}
+function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200);}
+$('addCustomerBtn').addEventListener('click',()=>openModal(null));$('closeModal').addEventListener('click',closeModal);$('cancelModal').addEventListener('click',closeModal);$('customerModal').addEventListener('click',e=>{if(e.target===$('customerModal'))closeModal();});
+$('customerForm').addEventListener('submit',e=>{e.preventDefault();const id=$('customerId').value,name=$('customerName').value.trim(),email=$('customerEmail').value.trim(),status=$('customerStatus').value,date=$('customerDate').value;if(!name||!email||!date)return;if(customers.some(c=>c.email.toLowerCase()===email.toLowerCase()&&String(c.id)!==id)){alert('This email address already exists.');return;}if(id){const c=customers.find(x=>String(x.id)===id);Object.assign(c,{name,email,status,date});toast('Customer updated successfully');}else{const nextId=Math.max(1000,...customers.map(c=>Number(c.id)))+1;customers.push({id:nextId,name,email,status,date});toast('Customer added successfully');}persist();currentPage=Math.ceil(filteredCustomers().length/Number($('pageSize').value));closeModal();render();});
+$('customerTableBody').addEventListener('click',e=>{const edit=e.target.closest('.edit-btn'),del=e.target.closest('.delete-btn');if(edit){const c=customers.find(x=>String(x.id)===edit.dataset.id);if(c)openModal(c);}if(del){const c=customers.find(x=>String(x.id)===del.dataset.id);if(c&&confirm('Delete customer '+c.name+'?')){customers=customers.filter(x=>String(x.id)!==del.dataset.id);persist();render();toast('Customer deleted successfully');}}});
+$('pagination').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b||b.disabled)return;const total=Math.max(1,Math.ceil(filteredCustomers().length/Number($('pageSize').value)));if(b.dataset.page==='prev')currentPage=Math.max(1,currentPage-1);else if(b.dataset.page==='next')currentPage=Math.min(total,currentPage+1);else currentPage=Number(b.dataset.page);render();});
+$('searchInput').addEventListener('input',()=>{currentPage=1;render();});$('pageSize').addEventListener('change',()=>{currentPage=1;render();});
+document.querySelectorAll('[data-sort]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.sort;if(sortKey===key)sortDirection=sortDirection==='asc'?'desc':'asc';else{sortKey=key;sortDirection='asc';}render();}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+render();
 </script>
-
 </body>
 </html>
